@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "name": "GENESIS Bilan Complet",
+    "description": "Diagnostic forensique complet - 273 data points pour protocole ultra-personnalisé",
+    "version": "2.0.0",
+    "total_questions": 145,
+    "estimated_duration_minutes": 35,
+    "sections": 8,
+    "note": "Ce questionnaire est accessible uniquement après paiement Tier 2/3"
+  },
+  "sections": [
+    {
+      "id": "engagement_vision",
+      "title": "Engagement & Vision Détaillée",
+      "description": "Contexte transformation approfondi",
+      "order": 1,
+      "questions": [
+        {
+          "id": "target_weight_detailed",
+          "type": "number",
+          "text": "Poids objectif final (kg)",
+          "required": true,
+          "unit": "kg"
+        },
+        {
+          "id": "target_bodyfat",
+          "type": "number",
+          "text": "Bodyfat% objectif (si connu)",
+          "required": false,
+          "unit": "%"
+        },
+        {
+          "id": "timeline_realistic",
+          "type": "select",
+          "text": "Timeline RÉALISTE pour objectif",
+          "required": true,
+          "options": ["3 mois", "6 mois", "12 mois", ">12 mois (lifestyle)"]
+        },
+        {
+          "id": "why_now_detailed",
+          "type": "textarea",
+          "text": "Pourquoi MAINTENANT spécifiquement? (Sois honnête et précis)",
+          "required": true,
+          "validation": "min:50",
+          "placeholder": "Exemple: Diagnostic pré-diabète il y a 2 mois, peur pour ma santé long-terme..."
+        },
+        {
+          "id": "trigger_emotional",
+          "type": "select",
+          "text": "Déclencheur émotionnel principal",
+          "required": true,
+          "options": [
+            "Événement santé (diagnostic, douleur)",
+            "Événement social (mariage, vacances, retrouvailles)",
+            "Rupture/changement vie personnelle",
+            "Prise de conscience identité (je ne me reconnais plus)",
+            "Cumul frustration (ras-le-bol général)"
+          ]
+        }
+      ]
+    }
+  ]
+}

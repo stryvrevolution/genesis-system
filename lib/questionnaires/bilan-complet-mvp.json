@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "name": "GENESIS Bilan Complet MVP",
+    "description": "Diagnostic forensique - Version MVP pour tests (on étendra vers 150Q après validation)",
+    "version": "2.0.0-mvp",
+    "total_questions": 75,
+    "estimated_duration_minutes": 25,
+    "sections": 8
+  },
+  "sections": [
+    {
+      "id": "engagement",
+      "title": "Vision Transformation",
+      "order": 1,
+      "questions": [
+        {"id": "target_weight", "type": "number", "text": "Poids objectif (kg)", "required": true},
+        {"id": "timeline", "type": "select", "text": "Timeline réaliste", "required": true, "options": ["3 mois", "6 mois", "12 mois"]},
+        {"id": "why_now", "type": "textarea", "text": "Pourquoi MAINTENANT?", "required": true, "validation": "min:50"},
+        {"id": "past_attempts_detail", "type": "textarea", "text": "Décris tes tentatives passées et pourquoi elles ont échoué", "required": true}
+      ]
+    },
+    {
+      "id": "baseline_physique",
+      "title": "Composition Corporelle Détaillée",
+      "order": 2,
+      "questions": [
+        {"id": "hip_circumference", "type": "number", "text": "Tour hanches (cm)", "required": true},
+        {"id": "bodyfat_estimate_visual", "type": "select", "text": "Estimation bodyfat visuelle", "required": true, "options": ["<10%", "10-15%", "15-20%", "20-25%", "25-30%", ">30%"]},
+        {"id": "fat_distribution_detail", "type": "select", "text": "Distribution graisse", "required": true, "options": ["Ventre/tronc (pomme)", "Hanches/cuisses (poire)", "Uniforme"]},
+        {"id": "bone_structure_detail", "type": "select", "text": "Structure osseuse", "required": true, "options": ["Fine", "Moyenne", "Large"]},
+        {"id": "muscle_ease", "type": "select", "text": "Facilité prise muscle (si entrainé)", "required": true, "options": ["Jamais entrainé", "Très difficile", "Normal", "Facile"]},
+        {"id": "max_lean_weight", "type": "number", "text": "Poids max atteint lean (si applicable)", "required": false}
+      ]
+    },
+    {
+      "id": "sante_metabolique",
+      "title": "Santé & Freins Métaboliques",
+      "order": 3,
+      "questions": [
+        {"id": "pathologies", "type": "multiselect", "text": "Pathologies diagnostiquées", "required": false, "options": ["Diabète T2", "Hypertension", "SOPK", "Hypothyroïdie", "Autre", "Aucune"]},
+        {"id": "medications", "type": "multiselect", "text": "Médicaments actuels", "required": false, "options": ["Antidépresseurs", "Beta-bloqueurs", "Corticostéroïdes", "Metformine", "Insuline", "Autre", "Aucun"]},
+        {"id": "thyroid_signals_cold", "type": "boolean", "text": "Frileux chronique (mains/pieds froids)", "required": true},
+        {"id": "thyroid_signals_hair", "type": "boolean", "text": "Chute cheveux anormale", "required": true},
+        {"id": "thyroid_signals_constipation", "type": "select", "text": "Fréquence selles", "required": true, "options": ["Quotidien", "1x/2jours", "2-3x/semaine", "<2x/semaine"]},
+        {"id": "thyroid_signals_skin", "type": "boolean", "text": "Peau très sèche/ongles cassants", "required": true},
+        {"id": "insulin_waist_detail", "type": "number", "text": "Tour taille exact (cm)", "required": true},
+        {"id": "insulin_hunger_post_meal", "type": "boolean", "text": "Faim <2h après repas complet", "required": true},
+        {"id": "insulin_cravings", "type": "select", "text": "Fréquence fringales sucrées", "required": true, "options": ["Jamais", "1-2x/semaine", "3-5x/semaine", "Quotidien"]},
+        {"id": "insulin_energy_crash", "type": "scale", "text": "Crash énergie post-repas", "required": true, "min": 1, "max": 5},
+        {"id": "hpa_coffee_dependency", "type": "select", "text": "Dépendance café matin", "required": true, "options": ["Pas de café", "1 café (optionnel)", "2-3 cafés OBLIGATOIRE", ">3 cafés"]},
+        {"id": "hpa_energy_pattern", "type": "select", "text": "Pattern énergie journalier", "required": true, "options": ["Stable toute journée", "Peak matin/crash PM", "Faible matin/pic soir", "Épuisé constant"]},
+        {"id": "hpa_sleep_awakenings", "type": "select", "text": "Réveils nocturnes", "required": true, "options": ["Jamais", "1x/nuit occasionnel", "2-3x/nuit régulier", "Multiples (fragmenté)"]},
+        {"id": "hpa_stress_chronic", "type": "scale", "text": "Stress chronique perçu", "required": true, "min": 1, "max": 10},
+        {"id": "inflammation_bloating", "type": "scale", "text": "Ballonnements post-repas", "required": true, "min": 1, "max": 5},
+        {"id": "inflammation_joint_pain", "type": "boolean", "text": "Douleurs articulaires fréquentes", "required": true},
+        {"id": "inflammation_skin_issues", "type": "multiselect", "text": "Problèmes peau", "required": false, "options": ["Acné adulte", "Eczéma", "Psoriasis", "Aucun"]}
+      ]
+    },
+    {
+      "id": "sommeil_energie",
+      "title": "Sommeil & Énergie",
+      "order": 4,
+      "questions": [
+        {"id": "sleep_duration", "type": "number", "text": "Heures sommeil moyen/nuit", "required": true},
+        {"id": "sleep_quality_detail", "type": "scale", "text": "Qualité sommeil (fraîcheur réveil)", "required": true, "min": 1, "max": 10},
+        {"id": "sleep_bedtime", "type": "text", "text": "Heure coucher habituel", "required": true, "placeholder": "Ex: 23h30"},
+        {"id": "sleep_waketime", "type": "text", "text": "Heure réveil habituel", "required": true, "placeholder": "Ex: 7h00"},
+        {"id": "sleep_latency", "type": "select", "text": "Temps pour t'endormir", "required": true, "options": ["<15 min", "15-30 min", "30-60 min", ">60 min"]},
+        {"id": "chronotype_natural_wake", "type": "text", "text": "Heure réveil naturel weekend (sans alarme)", "required": true},
+        {"id": "chronotype_peak_mental", "type": "select", "text": "Peak performance mentale", "required": true, "options": ["Matin (6h-12h)", "Après-midi (12h-18h)", "Soir (18h-minuit)"]}
+      ]
+    },
+    {
+      "id": "rythme_contraintes",
+      "title": "Rythme & Contraintes Vie",
+      "order": 5,
+      "questions": [
+        {"id": "work_status", "type": "select", "text": "Statut professionnel", "required": true, "options": ["Employé bureau", "Travail physique", "Shift/nuit", "Entrepreneur", "Sans emploi", "Étudiant"]},
+        {"id": "work_hours", "type": "select", "text": "Horaires travail", "required": true, "options": ["Fixes (8h-17h)", "Flexibles", "Shifts rotatifs", "Nuit permanent", "Variable chaotique"]},
+        {"id": "commute_time", "type": "select", "text": "Temps trajet travail A/R", "required": true, "options": ["<30min", "30-60min", "1h-2h", ">2h"]},
+        {"id": "lunch_break_duration", "type": "select", "text": "Durée pause déjeuner", "required": true, "options": ["<30min", "30-45min", "45-60min", ">60min"]},
+        {"id": "meal_first_time", "type": "text", "text": "Heure premier repas substantiel", "required": true, "placeholder": "Ex: 8h00"},
+        {"id": "meal_last_time", "type": "text", "text": "Heure dernier repas/snack", "required": true, "placeholder": "Ex: 20h30"}
+      ]
+    },
+    {
+      "id": "activite_training",
+      "title": "Activité & Training",
+      "order": 6,
+      "questions": [
+        {"id": "neat_baseline", "type": "select", "text": "NEAT quotidien (activité hors training)", "required": true, "options": ["Sédentaire (<5000 pas)", "Léger (5-8k pas)", "Modéré (8-12k pas)", "Actif (>12k pas)"]},
+        {"id": "training_current_frequency", "type": "select", "text": "Fréquence training actuelle", "required": true, "options": ["0x/semaine", "1-2x/semaine", "3-4x/semaine", "5+x/semaine"]},
+        {"id": "training_current_type", "type": "multiselect", "text": "Type training actuel", "required": false, "options": ["Muscu/resistance", "Cardio (course/vélo)", "HIIT", "CrossFit", "Sport collectif", "Yoga/mobilité", "Aucun"]},
+        {"id": "training_history_years", "type": "select", "text": "Années training sérieux cumulées", "required": true, "options": ["Jamais", "<1 an", "1-3 ans", "3-5 ans", ">5 ans"]},
+        {"id": "strength_level_squat", "type": "number", "text": "Squat 1RM ou estimation (kg) - si applicable", "required": false},
+        {"id": "strength_level_bench", "type": "number", "text": "Bench Press 1RM ou estimation (kg) - si applicable", "required": false},
+        {"id": "injuries_current", "type": "multiselect", "text": "Blessures/douleurs actuelles", "required": false, "options": ["Dos (lombaires)", "Épaules", "Genoux", "Coudes", "Tendinites", "Autres", "Aucune"]},
+        {"id": "equipment_detail", "type": "select", "text": "Accès équipement", "required": true, "options": ["Aucun", "Home gym basic", "Home gym complet", "Gym commercial"]},
+        {"id": "session_duration_realistic", "type": "select", "text": "Durée séance réaliste max", "required": true, "options": ["30-45min", "45-60min", "60-90min", ">90min"]}
+      ]
+    },
+    {
+      "id": "nutrition_environnement",
+      "title": "Nutrition & Environnement Social",
+      "order": 7,
+      "questions": [
+        {"id": "meals_structure_current", "type": "select", "text": "Structure repas actuelle", "required": true, "options": ["3 repas fixes", "2 repas + snacks", "Grignotage continu", "Variable chaotique"]},
+        {"id": "breakfast_typical", "type": "textarea", "text": "Petit-déjeuner typique (décris)", "required": true, "placeholder": "Ex: Café + tartines beurre/confiture"},
+        {"id": "lunch_typical", "type": "textarea", "text": "Déjeuner typique", "required": true},
+        {"id": "dinner_typical", "type": "textarea", "text": "Dîner typique", "required": true},
+        {"id": "snacking_frequency", "type": "select", "text": "Fréquence grignotage entre repas", "required": true, "options": ["Jamais", "1x/jour", "2-3x/jour", "Continu"]},
+        {"id": "water_intake", "type": "select", "text": "Eau consommée/jour", "required": true, "options": ["<1L", "1-2L", "2-3L", ">3L"]},
+        {"id": "coffee_daily", "type": "select", "text": "Cafés/jour", "required": true, "options": ["0", "1-2", "3-4", ">4"]},
+        {"id": "alcohol_weekly", "type": "select", "text": "Alcool/semaine", "required": true, "options": ["Jamais", "1-2 verres", "3-5 verres", "6-10 verres", ">10 verres"]},
+        {"id": "diet_history", "type": "multiselect", "text": "Régimes essayés passé", "required": false, "options": ["Keto", "Paleo", "Intermittent Fasting", "Weight Watchers", "Low-fat", "Jeûne prolongé", "Autre", "Aucun"]},
+        {"id": "family_meals_frequency", "type": "select", "text": "Repas en famille/semaine", "required": true, "options": ["Jamais", "1-2x", "3-5x", "7x (quotidien)"]},
+        {"id": "family_support_detail", "type": "select", "text": "Support famille/conjoint", "required": true, "options": ["Très supportif", "Neutre", "Friction passive", "Sabotage actif"]},
+        {"id": "work_meals_context", "type": "select", "text": "Contexte repas pro", "required": true, "options": ["Meal prep maison", "Cantine équilibrée", "Restaurants fréquents", "Fast-food régulier"]},
+        {"id": "social_pressure", "type": "scale", "text": "Pression sociale manger/boire (events, apéros)", "required": true, "min": 1, "max": 10},
+        {"id": "cooking_skills", "type": "scale", "text": "Compétences cuisine (1=nul, 10=chef)", "required": true, "min": 1, "max": 10},
+        {"id": "meal_prep_time_available", "type": "select", "text": "Temps meal prep réaliste/semaine", "required": true, "options": ["<1h", "1-2h", "2-4h", ">4h"]},
+        {"id": "food_preferences", "type": "multiselect", "text": "Préférences alimentaires", "required": false, "options": ["Omnivore", "Végétarien", "Vegan", "Sans gluten", "Sans lactose", "Halal", "Casher"]},
+        {"id": "food_dislikes", "type": "textarea", "text": "Aliments détestés (impossibles à manger)", "required": false, "placeholder": "Ex: Poisson, brocoli..."}
+      ]
+    },
+    {
+      "id": "psychologie_adherence",
+      "title": "Psychologie & Adhérence",
+      "order": 8,
+      "questions": [
+        {"id": "self_efficacy_detail", "type": "scale", "text": "Confiance réussite transformation", "required": true, "min": 1, "max": 10},
+        {"id": "motivation_source", "type": "select", "text": "Source motivation principale", "required": true, "options": ["Pression externe", "Prouver aux autres", "Santé personnelle", "Objectif identitaire profond"]},
+        {"id": "locus_of_control", "type": "select", "text": "Si transformation échoue, ce sera à cause de...", "required": true, "options": ["Moi (discipline/volonté)", "Circonstances externes (manque temps/argent)", "Génétique/métabolisme lent", "Coach/programme inadapté"]},
+        {"id": "emotional_eating_triggers", "type": "multiselect", "text": "Triggers alimentation émotionnelle", "required": false, "options": ["Stress/anxiété", "Ennui", "Tristesse", "Solitude", "Célébration", "Aucun"]},
+        {"id": "perfectionism_score", "type": "scale", "text": "Si 1 écart, j'abandonne tout (perfectionnisme)", "required": true, "min": 1, "max": 5},
+        {"id": "neurotype_energy_source", "type": "select", "text": "Énergie vient de...", "required": true, "options": ["Compétition/challenge", "Variété/nouveauté", "Structure/routine", "Connexion sociale"]},
+        {"id": "coach_style_preference", "type": "select", "text": "Style coach préféré", "required": true, "options": ["Strict/autorité", "Supportif/empathique", "Analytique/data-driven", "Flexible/adaptable"]},
+        {"id": "past_dropout_reason_main", "type": "select", "text": "Raison abandon principale passé", "required": true, "options": ["Pas de résultats visibles", "Plateau poids", "Trop restrictif", "Manque motivation", "Environnement", "Blessure"]},
+        {"id": "biggest_fear_failure", "type": "textarea", "text": "Plus grande peur échec cette fois?", "required": true, "validation": "min:30"}
+      ]
+    }
+  ]
+}

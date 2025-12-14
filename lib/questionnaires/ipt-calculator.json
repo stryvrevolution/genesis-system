@@ -1,0 +1,424 @@
+{
+  "metadata": {
+    "name": "IPT Calculator",
+    "description": "Évaluation rapide de ton Index Potentiel Transformation",
+    "version": "2.0.0",
+    "total_questions": 48,
+    "estimated_duration_minutes": 12,
+    "sections": 5
+  },
+  "sections": [
+    {
+      "id": "contact",
+      "title": "Contact",
+      "description": "Pour t'envoyer ton résultat IPT",
+      "order": 1,
+      "questions": [
+        {
+          "id": "email",
+          "type": "email",
+          "text": "Email",
+          "required": true,
+          "validation": "email"
+        },
+        {
+          "id": "first_name",
+          "type": "text",
+          "text": "Prénom",
+          "required": true,
+          "validation": "min:2"
+        }
+      ]
+    },
+    {
+      "id": "objectif",
+      "title": "Objectif & Contexte",
+      "description": "Ton point de départ",
+      "order": 2,
+      "questions": [
+        {
+          "id": "age",
+          "type": "number",
+          "text": "Âge",
+          "required": true,
+          "validation": "min:18|max:80"
+        },
+        {
+          "id": "gender",
+          "type": "select",
+          "text": "Sexe",
+          "required": true,
+          "options": ["Homme", "Femme"]
+        },
+        {
+          "id": "current_weight",
+          "type": "number",
+          "text": "Poids actuel (kg)",
+          "required": true,
+          "unit": "kg"
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "text": "Taille (cm)",
+          "required": true,
+          "unit": "cm"
+        },
+        {
+          "id": "transformation_goal",
+          "type": "select",
+          "text": "Objectif principal",
+          "required": true,
+          "options": [
+            "Perte de gras",
+            "Prise de muscle",
+            "Performance athlétique",
+            "Santé / Longévité"
+          ]
+        },
+        {
+          "id": "past_attempts",
+          "type": "select",
+          "text": "Combien de fois as-tu essayé de transformer ton physique dans le passé?",
+          "required": true,
+          "options": [
+            "Jamais (première tentative)",
+            "1-2 fois",
+            "3-5 fois",
+            ">5 fois (yoyo chronique)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metabolic",
+      "title": "Signaux Métaboliques",
+      "description": "Détection freins métaboliques cachés",
+      "order": 3,
+      "questions": [
+        {
+          "id": "waist_circumference",
+          "type": "number",
+          "text": "Tour de taille au nombril (cm) - MESURE CRITIQUE",
+          "required": true,
+          "unit": "cm",
+          "help": "Mesure non-contracté, respiration normale"
+        },
+        {
+          "id": "energy_crash_afternoon",
+          "type": "scale",
+          "text": "Crash d'énergie 14h-17h (besoin urgent sieste/café)",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "help": "1 = Jamais, 5 = Quotidien"
+        },
+        {
+          "id": "sugar_cravings_frequency",
+          "type": "select",
+          "text": "Fréquence fringales sucrées incontrôlables",
+          "required": true,
+          "options": [
+            "Jamais ou rare",
+            "1-2x/semaine",
+            "3-5x/semaine",
+            "Quotidien"
+          ]
+        },
+        {
+          "id": "hunger_2h_post_meal",
+          "type": "boolean",
+          "text": "As-tu souvent faim moins de 2h après un repas complet?",
+          "required": true
+        },
+        {
+          "id": "coffee_dependency_morning",
+          "type": "select",
+          "text": "Dépendance café matin (impossible démarrer sans)",
+          "required": true,
+          "options": [
+            "Pas de café le matin",
+            "1 café, peut s'en passer",
+            "2-3 cafés NÉCESSAIRES",
+            ">3 cafés + obligatoire"
+          ]
+        },
+        {
+          "id": "sleep_quality",
+          "type": "scale",
+          "text": "Qualité sommeil (fraîcheur au réveil)",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "help": "1 = Épuisé au réveil, 5 = Énergisé naturellement"
+        },
+        {
+          "id": "night_awakenings",
+          "type": "select",
+          "text": "Réveils nocturnes fréquents",
+          "required": true,
+          "options": [
+            "Jamais (sommeil continu)",
+            "1x/nuit occasionnellement",
+            "2-3x/nuit régulièrement",
+            "Multiples (sommeil fragmenté)"
+          ]
+        },
+        {
+          "id": "stress_level_perceived",
+          "type": "scale",
+          "text": "Niveau stress perçu quotidien",
+          "required": true,
+          "min": 1,
+          "max": 10,
+          "help": "1 = Zen total, 10 = Débordé constant"
+        },
+        {
+          "id": "cold_sensitivity",
+          "type": "boolean",
+          "text": "Es-tu particulièrement frileux(se) (mains/pieds froids fréquents)?",
+          "required": true
+        },
+        {
+          "id": "constipation_frequency",
+          "type": "select",
+          "text": "Fréquence selles (transit intestinal)",
+          "required": true,
+          "options": [
+            "Quotidien normal",
+            "1x tous les 2 jours",
+            "2-3x/semaine (constipation légère)",
+            "<2x/semaine (constipation sévère)"
+          ]
+        },
+        {
+          "id": "bloating_post_meal",
+          "type": "scale",
+          "text": "Ballonnements/gaz après repas",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "help": "1 = Jamais, 5 = Systématique et inconfortable"
+        },
+        {
+          "id": "skin_issues",
+          "type": "multiselect",
+          "text": "Problèmes peau/cheveux (sélectionne tous qui s'appliquent)",
+          "required": false,
+          "options": [
+            "Peau très sèche",
+            "Acné adulte persistante",
+            "Chute cheveux anormale",
+            "Eczéma/inflammations cutanées",
+            "Aucun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psycho_env",
+      "title": "Psychologie & Environnement",
+      "description": "Freins mentaux et sociaux",
+      "order": 4,
+      "questions": [
+        {
+          "id": "self_efficacy",
+          "type": "scale",
+          "text": "Je suis CONVAINCU(E) que je peux réussir cette transformation",
+          "required": true,
+          "min": 1,
+          "max": 10,
+          "help": "1 = Pas du tout confiant, 10 = Absolument certain"
+        },
+        {
+          "id": "motivation_quality",
+          "type": "select",
+          "text": "Ma motivation principale vient de...",
+          "required": true,
+          "options": [
+            "Pression externe (conjoint/famille/société)",
+            "Prouver quelque chose aux autres",
+            "Santé personnelle (médecin, douleur)",
+            "Objectif personnel profond (valeurs, identité)"
+          ]
+        },
+        {
+          "id": "past_failure_feeling",
+          "type": "select",
+          "text": "Quand je pense à mes échecs passés, je ressens...",
+          "required": true,
+          "options": [
+            "Pas d'échecs passés",
+            "Motivation (cette fois sera différente)",
+            "Incertitude (et si ça ne marche pas encore?)",
+            "Découragement (je n'y arriverai jamais)"
+          ]
+        },
+        {
+          "id": "emotional_eating_frequency",
+          "type": "select",
+          "text": "Fréquence alimentation émotionnelle (manger quand stress/ennui/tristesse)",
+          "required": true,
+          "options": [
+            "Jamais",
+            "Rarement (<1x/semaine)",
+            "Souvent (3-5x/semaine)",
+            "Quotidien (mécanisme principal)"
+          ]
+        },
+        {
+          "id": "all_or_nothing_thinking",
+          "type": "scale",
+          "text": "Si je dévie du plan 1 jour, j'abandonne tout (pensée tout-ou-rien)",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "help": "1 = Jamais, 5 = À chaque écart"
+        },
+        {
+          "id": "family_support",
+          "type": "select",
+          "text": "Mon entourage proche (famille/conjoint) face à ma transformation",
+          "required": true,
+          "options": [
+            "Très supportif (encourage activement)",
+            "Neutre (pas d'impact)",
+            "Friction passive (commentaires négatifs)",
+            "Sabotage actif (tentations, critiques)"
+          ]
+        },
+        {
+          "id": "work_schedule_predictability",
+          "type": "select",
+          "text": "Prévisibilité de ton emploi du temps pro",
+          "required": true,
+          "options": [
+            "Très prévisible (horaires fixes)",
+            "Modérément stable",
+            "Variable (horaires irréguliers)",
+            "Chaotique (shifts/urgences imprévisibles)"
+          ]
+        },
+        {
+          "id": "social_meals_frequency",
+          "type": "select",
+          "text": "Fréquence repas sociaux/professionnels (restaurants, apéros)",
+          "required": true,
+          "options": [
+            "Rare (<1x/mois)",
+            "1-2x/mois",
+            "1x/semaine",
+            "Plusieurs/semaine (difficile éviter)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure & Contraintes",
+      "description": "Ressources disponibles",
+      "order": 5,
+      "questions": [
+        {
+          "id": "budget_monthly",
+          "type": "select",
+          "text": "Budget mensuel RÉALISTE pour transformation (food + gym + supps)",
+          "required": true,
+          "options": [
+            "<100€ (très limité)",
+            "100-200€ (ajustements nécessaires)",
+            "200-400€ (confortable)",
+            ">400€ (pas de contrainte)"
+          ]
+        },
+        {
+          "id": "time_available_weekly",
+          "type": "select",
+          "text": "Temps disponible RÉEL/semaine (training + meal prep)",
+          "required": true,
+          "options": [
+            "<3h/semaine",
+            "3-5h/semaine",
+            "5-8h/semaine",
+            ">8h/semaine"
+          ]
+        },
+        {
+          "id": "equipment_access",
+          "type": "select",
+          "text": "Accès équipement training",
+          "required": true,
+          "options": [
+            "Aucun équipement (bodyweight only)",
+            "Home gym basique (quelques haltères/kettlebells)",
+            "Home gym complet (rack + barbell + plates)",
+            "Gym commercial complet"
+          ]
+        },
+        {
+          "id": "meal_prep_willingness",
+          "type": "scale",
+          "text": "Prêt(e) à meal prep (préparer repas à l'avance)",
+          "required": true,
+          "min": 1,
+          "max": 5,
+          "help": "1 = Absolument pas, 5 = Adore cuisiner"
+        },
+        {
+          "id": "current_training_frequency",
+          "type": "select",
+          "text": "Fréquence training actuelle",
+          "required": true,
+          "options": [
+            "Sédentaire (0x/semaine)",
+            "1-2x/semaine",
+            "3-4x/semaine",
+            "5+x/semaine"
+          ]
+        },
+        {
+          "id": "injury_history",
+          "type": "multiselect",
+          "text": "Blessures/douleurs chroniques actuelles",
+          "required": false,
+          "options": [
+            "Dos (lombaires/hernies)",
+            "Épaules",
+            "Genoux",
+            "Tendinites récurrentes",
+            "Autres douleurs chroniques",
+            "Aucune"
+          ]
+        },
+        {
+          "id": "medications_weight_impact",
+          "type": "multiselect",
+          "text": "Médicaments actuels (sélectionne tous qui s'appliquent)",
+          "required": false,
+          "options": [
+            "Antidépresseurs",
+            "Beta-bloqueurs (hypertension)",
+            "Corticostéroïdes",
+            "Contraception hormonale",
+            "Insuline/anti-diabétiques",
+            "Aucun"
+          ]
+        },
+        {
+          "id": "biggest_obstacle_anticipated",
+          "type": "select",
+          "text": "Si ce programme échoue, ce sera à cause de...",
+          "required": true,
+          "options": [
+            "Manque de temps",
+            "Manque de motivation après 3 semaines",
+            "Entourage/environnement social",
+            "Pas de résultats visibles assez vite",
+            "Trop restrictif (impossible tenir)",
+            "Autre (préciser dans commentaires)"
+          ]
+        }
+      ]
+    }
+  ]
+}

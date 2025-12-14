@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-gray-900;
+  }
+  
+  ::selection {
+    @apply bg-clinical-500 text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 bg-clinical-500 text-white font-display font-semibold text-lg rounded-lg transition-all duration-300 hover:bg-clinical-600 hover:scale-105 hover:shadow-xl active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-4 bg-white text-clinical-500 font-display font-semibold text-lg rounded-lg border-2 border-clinical-500 transition-all duration-300 hover:bg-clinical-50 hover:scale-105 active:scale-95;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl border border-gray-200 p-8 transition-all duration-300 hover:shadow-xl hover:border-clinical-300;
+  }
+  
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24;
+  }
+}
