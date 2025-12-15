@@ -5,81 +5,90 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        clinical: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
+        // Palette Quasars (Monochrome & Profond)
+        background: '#050505', // Le noir "Quasars" (pas 100% noir, très léger gris chaud)
+        surface: '#0E0E0E',    // Pour les cartes ou sections secondaires
+        
+        // Textes
+        primary: '#F2F2F2',    // Blanc cassé (plus doux pour les yeux)
+        secondary: '#9CA3AF',  // Gris moyen pour les paragraphes
+        muted: '#404040',      // Gris foncé pour les bordures subtiles
+        
+        // Brand colors (pour les composants)
+        brand: {
+          primary: '#4B6BFB',   // Bleu principal (75, 107, 251)
+          secondary: '#7B4BFB', // Violet secondaire (123, 75, 251)
         },
-        surgical: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-        },
-        neural: {
-          50: '#faf5ff',
-          100: '#f3e8ff',
-          200: '#e9d5ff',
-          300: '#d8b4fe',
-          400: '#c084fc',
-          500: '#a855f7',
-          600: '#9333ea',
-          700: '#7e22ce',
-          800: '#6b21a8',
-          900: '#581c87',
-        },
+        
+        // Accents (Optionnel, pour les rares touches de couleur)
+        accent: {
+          blue: '#2E5CFF', // Le bleu électrique parfois utilisé
+          glow: 'rgba(255, 255, 255, 0.1)' // Lueur blanche
+        }
       },
       fontFamily: {
-        display: ['var(--font-display)'],
-        body: ['var(--font-body)'],
-        mono: ['var(--font-mono)'],
+        // Tu devras configurer ces variables dans ton layout (voir étape 2 plus bas)
+        sans: ['var(--font-gruppo)', 'sans-serif'], // Pour le texte courant (Gruppo Regular)
+        display: ['"Saira"', 'sans-serif'], // Pour les TITRES (Saira avec weight 230 et width 112.5)
+        saira: ['"Saira"', 'var(--font-saira)', 'sans-serif'], // Pour le titre principal (Saira avec weight 230 et width 112.5)
+      },
+      backgroundImage: {
+        // Gradient subtil style "lumière divine" plutôt que "néon cyber"
+        'hero-glow': 'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(5, 5, 5, 0) 60%)',
+        'noise': "url('https://grainy-gradients.vercel.app/noise.svg')", // Texture de grain
+      },
+      letterSpacing: {
+        tighter: '-0.04em', // Pour les gros titres serrés
+        widest: '0.2em',    // Pour les petits labels en majuscules
       },
       animation: {
-        'fade-in': 'fadeIn 0.6s ease-out',
-        'slide-up': 'slideUp 0.6s ease-out',
-        'scale-in': 'scaleIn 0.5s ease-out',
-        'gauge-fill': 'gaugeFill 2s ease-out forwards',
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'fade-up': 'fadeUp 0.8s ease-out forwards',
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'electric-pulse': 'electric-pulse 0.15s ease-in-out infinite',
+        'heartbeat': 'heartbeat 1s ease-in-out infinite',
+        'shockwave': 'shockwave 1s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+        'scan': 'scan 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+        'spin-slow': 'spin 8s linear infinite',
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
+        'electric-pulse': {
+          '0%, 100%': { 
+            opacity: '1',
+            boxShadow: '0 0 20px rgba(59, 130, 246, 1), 0 0 40px rgba(59, 130, 246, 0.8), inset 0 0 20px rgba(59, 130, 246, 0.4)',
+          },
+          '50%': { 
+            opacity: '0.8',
+            boxShadow: '0 0 30px rgba(59, 130, 246, 1.2), 0 0 60px rgba(59, 130, 246, 1), inset 0 0 30px rgba(59, 130, 246, 0.6)',
+          },
         },
-        scaleIn: {
-          '0%': { transform: 'scale(0.95)', opacity: '0' },
-          '100%': { transform: 'scale(1)', opacity: '1' },
+        heartbeat: {
+          '0%, 100%': { transform: 'scale(1)' },
+          '5%': { transform: 'scale(1.05)' },
+          '10%': { transform: 'scale(1)' },
+          '15%': { transform: 'scale(1.03)' },
+          '20%': { transform: 'scale(1)' },
         },
-        gaugeFill: {
-          '0%': { strokeDashoffset: '440' },
-          '100%': { strokeDashoffset: '0' },
+        shockwave: {
+          '0%': { transform: 'scale(1)', opacity: '0.6' },
+          '100%': { transform: 'scale(2.5)', opacity: '0' },
         },
-      },
+        scan: {
+          '0%, 100%': { top: '0%', opacity: '0' },
+          '10%, 90%': { opacity: '1' },
+          '50%': { top: '100%', opacity: '1' },
+        },
+      }
     },
   },
   plugins: [],
 };
-
 export default config;

@@ -1,38 +1,51 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Manrope, Syne, Saira, Gruppo } from 'next/font/google';
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
+// 1. Font pour le texte courant (Lisible, propre)
+const manrope = Manrope({ 
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  weight: ['300', '400', '600'],
+  display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
+// 1b. Font Gruppo pour le texte courant
+const gruppo = Gruppo({ 
+  subsets: ['latin'],
+  variable: '--font-gruppo',
+  weight: ['400'],
+  display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
+// 2. Font pour les TITRES (Large, Impactante, style Quasars)
+const syne = Syne({ 
+  subsets: ['latin'],
+  variable: '--font-syne',
+  weight: ['400', '700', '800'],
+  display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: "GENESIS Diagnostic IPT | Transformation Personnalisée",
-  description: "Découvre ton Index Potentiel Transformation en 10 minutes. Diagnostic scientifique basé sur 300+ études. Par STRYV Lab.",
-};
+// 3. Font Saira pour le titre principal
+const saira = Saira({ 
+  subsets: ['latin'],
+  variable: '--font-saira',
+  weight: ['500'],
+  display: 'swap',
+});
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
-    <html lang="fr" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-body antialiased">{children}</body>
+    <html lang="fr" className={`${manrope.variable} ${syne.variable} ${saira.variable} ${gruppo.variable}`}>
+      <body className="bg-[#050505] text-[#F2F2F2] antialiased selection:bg-white selection:text-black overflow-x-hidden font-sans font-light">
+        {/* Overlay de grain (Texture) */}
+        <div className="noise-overlay"></div>
+        
+        {children}
+      </body>
     </html>
   );
 }
