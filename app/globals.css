@@ -6,24 +6,73 @@
 
 @layer base {
   :root {
-    /* --- PALETTE QUASARS --- */
-    --bg-dark: #050505;
-    --text-main: #F2F2F2;
-    --text-muted: #9CA3AF;
-    --accent: #2E5CFF;
-    
+    /* --- PALETTE CLINIQUE --- */
+    --bg-dark: #050607;
+    --text-main: #f2f2f2;
+    --text-muted: #9ca3af;
+    --accent: #8FA6B8;
+    --accent-strong: #AFC4D6;
+    --accent-rgb: 143, 166, 184; /* Version RGB pour transparence */
+
     /* --- TYPOGRAPHIE (Toutes sans-serif) --- */
     --font-heading: 'Syne', sans-serif;
     --font-body: 'Gruppo', sans-serif;
   }
 
-  body {
+body {
+    /* Fond reseté, sera géré via body::before */
     background-color: var(--bg-dark);
     color: var(--text-main);
     font-family: var(--font-gruppo), sans-serif;
     font-weight: 400;
     overflow-x: hidden;
     @apply antialiased;
+    
+    /* Prevent banding */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    position: relative;
+  }
+
+html, body {
+  background-color: #050607;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      1200px 800px at 50% 20%,
+      rgba(255,255,255,0.025),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px 600px at 30% 80%,
+      rgba(255,255,255,0.015),
+      transparent 70%
+    ),
+    radial-gradient(
+      1000px 700px at 80% 60%,
+      rgba(0,0,0,0.6),
+      transparent 75%
+    );
+}
+  
+  /* WebGL canvas layering */
+  canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  /* Scroll-driven variables (refraction) */
+  :root {
+    --scroll: 0;
+    --lg-scale: 12;
+    --lg-turbulence: 0.008;
   }
   
   /* Configuration Gruppo pour font-sans et par défaut */
@@ -71,234 +120,123 @@
   }
 }
 
-/* Noise overlay - Texture de grain */
-.noise-overlay {
+/* ============================================
+   FALLBACK CSS (si WebGL indisponible)
+   ============================================ */
+
+.liquid-glass {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    border: none;
+    box-shadow: none;
+    backdrop-filter: blur(16px) saturate(110%);
+    -webkit-backdrop-filter: blur(16px) saturate(110%);
+    overflow: hidden;
+  }
+
+  .liquid-glass::before,
+  .liquid-glass::after {
+    content: none;
+  }
+
+/* ============================================
+   HEADER ARCHITECTURE
+   ============================================ */
+
+.gs-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  background: transparent !important;
+  box-shadow: none;
+  border: none;
+}
+
+.gs-logo {
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.gs-logo span {
+  opacity: 0.55;
+}
+
+.gs-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.gs-nav a {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  position: relative;
+}
+
+.gs-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.gs-nav a:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Optical glass header (pure distortion, no decor) */
+.optical-glass-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.05;
-  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  height: 88px;
+  z-index: 30;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.02);
+  -webkit-backdrop-filter:
+    blur(22px)
+    saturate(110%);
+  backdrop-filter:
+    blur(22px)
+    saturate(110%);
+  border: none;
+  box-shadow: none;
 }
 
-/* Animation pour les points d'énergie atomiques */
-@keyframes pulse-energy {
-  0%, 100% {
-    opacity: 0.3;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: translate(-50%, -50%) scale(1.3);
-  }
+.optical-glass-header::before,
+.optical-glass-header::after {
+  content: none !important;
 }
 
-/* Animation pour le contour électrique du bouton */
-@keyframes electric-pulse {
+.gs-nav a:hover::after {
+  width: 14px;
+}
+
+/* Animation de pulsation subtile pour les puces */
+@keyframes subtle-pulse {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 20px rgba(59, 130, 246, 1), 0 0 40px rgba(59, 130, 246, 0.8), inset 0 0 20px rgba(59, 130, 246, 0.4);
+    transform: scale(1);
   }
   50% {
-    opacity: 0.8;
-    box-shadow: 0 0 30px rgba(59, 130, 246, 1.2), 0 0 60px rgba(59, 130, 246, 1), inset 0 0 30px rgba(59, 130, 246, 0.6);
-  }
-}
-
-/* Animation battement cardiaque 60 bpm (1 seconde) */
-@keyframes heartbeat {
-  0%, 100% {
-    transform: scale(1);
-  }
-  5% {
-    transform: scale(1.05);
-  }
-  10% {
-    transform: scale(1);
-  }
-  15% {
-    transform: scale(1.03);
-  }
-  20% {
-    transform: scale(1);
-  }
-}
-
-/* Animation onde de choc (halo bleu électrique) - 50 BPM */
-@keyframes shockwave {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  100% {
-    transform: scale(2.5);
-    opacity: 0;
-  }
-}
-
-/* Animation battement cardiaque 50 bpm (1.2 seconde = 50 bpm) */
-@keyframes heartbeat-50bpm {
-  0%, 100% {
-    transform: scale(1);
-  }
-  5% {
-    transform: scale(1.08);
-  }
-  10% {
-    transform: scale(1);
-  }
-  15% {
-    transform: scale(1.05);
-  }
-  20% {
-    transform: scale(1);
-  }
-}
-
-/* Animation onde de contour (ripple sur le border) - synchronisée avec heartbeat 50bpm */
-@keyframes border-ripple {
-  0%, 100% {
-    opacity: 0.6;
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5),
-                0 0 0 0 rgba(99, 102, 241, 0.3),
-                inset 0 0 15px rgba(59, 130, 246, 0.2);
-  }
-  5% {
-    opacity: 1;
-    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.6),
-                0 0 0 12px rgba(99, 102, 241, 0.4),
-                inset 0 0 25px rgba(59, 130, 246, 0.6);
-  }
-  10% {
-    opacity: 0.8;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4),
-                0 0 0 6px rgba(99, 102, 241, 0.2),
-                inset 0 0 20px rgba(59, 130, 246, 0.4);
-  }
-  15% {
-    opacity: 0.95;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.5),
-                0 0 0 8px rgba(99, 102, 241, 0.3),
-                inset 0 0 22px rgba(59, 130, 246, 0.5);
-  }
-  20% {
-    opacity: 0.6;
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5),
-                0 0 0 0 rgba(99, 102, 241, 0.3),
-                inset 0 0 15px rgba(59, 130, 246, 0.2);
-  }
-}
-
-/* Animation halo bleu nuit électrique - synchronisée avec heartbeat 50bpm */
-@keyframes electric-halo {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  5% {
-    opacity: 0.8;
-    transform: scale(1.15);
-  }
-  10% {
-    opacity: 0.5;
-    transform: scale(1.05);
-  }
-  15% {
     opacity: 0.7;
     transform: scale(1.1);
   }
-  20% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
 }
 
-/* Animation onde sinusoïdale sur le contour - synchronisée avec heartbeat 50bpm */
-@keyframes sine-wave {
-  0% {
-    transform: translateX(0);
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(100%);
-    opacity: 0.3;
-  }
+.accent-bullet {
+  animation: subtle-pulse 3s ease-in-out infinite;
 }
-
-/* Animation scan laser pour FingerprintButton */
-@keyframes scan {
-  0%, 100% {
-    top: 0%;
-    opacity: 0;
-  }
-  10%, 90% {
-    opacity: 1;
-  }
-  50% {
-    top: 100%;
-    opacity: 1;
-  }
-}
-
-/* Effet drop-shadow intense pour FingerprintButton au hover */
-.group:hover svg {
-  filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.9)) drop-shadow(0 0 40px rgba(59, 130, 246, 0.6));
-  transition: filter 0.5s ease-in-out;
-}
-
-/* Animation halo qui se dilate et se contracte subtilement */
-@keyframes halo-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.4;
-  }
-  50% {
-    transform: scale(1.3);
-    opacity: 0.7;
-  }
-}
-
-/* Animation particules ADN - rotation et mouvement */
-@keyframes dna-rotate {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateY(-20px) rotate(360deg);
-    opacity: 0.3;
-  }
-}
-
-@keyframes dna-particles {
-  0%, 100% {
-    opacity: 0.2;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 0.5;
-    transform: translateY(-10px);
-  }
-}
-
-/* Animation halo subtil pour profondeur - Style cohérent */
-@keyframes depth-glow {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-

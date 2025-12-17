@@ -11,25 +11,17 @@ const config: Config = {
     extend: {
       colors: {
         // Palette Quasars (Monochrome & Profond)
-        background: '#050505', // Le noir "Quasars" (pas 100% noir, très léger gris chaud)
-        surface: '#0E0E0E',    // Pour les cartes ou sections secondaires
+        background: '#050505',
+        surface: '#0E0E0E',
+        ekklo: '#8FA6B8',
         
         // Textes
-        primary: '#F2F2F2',    // Blanc cassé (plus doux pour les yeux)
-        secondary: '#9CA3AF',  // Gris moyen pour les paragraphes
-        muted: '#404040',      // Gris foncé pour les bordures subtiles
+        primary: '#F2F2F2',
+        secondary: '#9CA3AF',
+        muted: '#404040',
         
-        // Brand colors (pour les composants)
-        brand: {
-          primary: '#4B6BFB',   // Bleu principal (75, 107, 251)
-          secondary: '#7B4BFB', // Violet secondaire (123, 75, 251)
-        },
-        
-        // Accents (Optionnel, pour les rares touches de couleur)
-        accent: {
-          blue: '#2E5CFF', // Le bleu électrique parfois utilisé
-          glow: 'rgba(255, 255, 255, 0.1)' // Lueur blanche
-        }
+        // Accent unique
+        accent: 'var(--accent)'
       },
       fontFamily: {
         // Tu devras configurer ces variables dans ton layout (voir étape 2 plus bas)
@@ -52,7 +44,6 @@ const config: Config = {
         'electric-pulse': 'electric-pulse 0.15s ease-in-out infinite',
         'heartbeat': 'heartbeat 1s ease-in-out infinite',
         'shockwave': 'shockwave 1s cubic-bezier(0.4, 0, 0.2, 1) infinite',
-        'scan': 'scan 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite',
         'spin-slow': 'spin 8s linear infinite',
       },
       keyframes: {
@@ -63,11 +54,11 @@ const config: Config = {
         'electric-pulse': {
           '0%, 100%': { 
             opacity: '1',
-            boxShadow: '0 0 20px rgba(59, 130, 246, 1), 0 0 40px rgba(59, 130, 246, 0.8), inset 0 0 20px rgba(59, 130, 246, 0.4)',
+            boxShadow: '0 0 20px rgba(0, 200, 224, 1), 0 0 40px rgba(0, 200, 224, 0.8), inset 0 0 20px rgba(0, 200, 224, 0.4)',
           },
           '50%': { 
             opacity: '0.8',
-            boxShadow: '0 0 30px rgba(59, 130, 246, 1.2), 0 0 60px rgba(59, 130, 246, 1), inset 0 0 30px rgba(59, 130, 246, 0.6)',
+            boxShadow: '0 0 30px rgba(0, 200, 224, 1), 0 0 60px rgba(0, 200, 224, 1), inset 0 0 30px rgba(0, 200, 224, 0.6)',
           },
         },
         heartbeat: {
@@ -80,11 +71,6 @@ const config: Config = {
         shockwave: {
           '0%': { transform: 'scale(1)', opacity: '0.6' },
           '100%': { transform: 'scale(2.5)', opacity: '0' },
-        },
-        scan: {
-          '0%, 100%': { top: '0%', opacity: '0' },
-          '10%, 90%': { opacity: '1' },
-          '50%': { top: '100%', opacity: '1' },
         },
       }
     },

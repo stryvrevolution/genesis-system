@@ -65,7 +65,7 @@ export const AnimatedGauge = ({ score, label }: GaugeProps) => {
             className="text-white/5" 
           />
           
-          {/* CERCLE DE PROGRESSION (Blanc/Bleu) */}
+          {/* CERCLE DE PROGRESSION (Accent) */}
           <circle 
             ref={circleRef}
             cx="80" cy="80" r="70" 
@@ -75,7 +75,7 @@ export const AnimatedGauge = ({ score, label }: GaugeProps) => {
             strokeDasharray={2 * Math.PI * 70} 
             // État initial : Complètement vide (Offset = Circonférence)
             strokeDashoffset={2 * Math.PI * 70}
-            className="text-white transition-all ease-out opacity-90 drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"
+            className="text-[var(--accent)] opacity-80"
             style={{ strokeLinecap: 'square' }}
           />
         </svg>
@@ -89,7 +89,7 @@ export const AnimatedGauge = ({ score, label }: GaugeProps) => {
       </div>
       
       {/* Séparateur décoratif */}
-      <div className="h-[1px] w-12 bg-white/20 mb-4 transition-all duration-1000 group-hover:w-24 group-hover:bg-blue-500/50"></div>
+      <div className="h-[1px] w-12 bg-white/20 mb-4"></div>
       
       {/* Label */}
       <h4 className="font-sans text-xs uppercase tracking-[0.2em] text-gray-400">{label}</h4>
