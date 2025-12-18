@@ -7,11 +7,11 @@
 ## 📦 CONTENU PACKAGE
 
 ```
-genesis-system/
+genesis-lab/
 ├── app/                          # Next.js App Router
 │   ├── layout.tsx
 │   ├── globals.css
-│   ├── genesis-diagnostic/       # Landing page + Calculator
+│   ├── genesis-lab/       # Landing page + Calculator
 │   ├── bilan-complet/            # Bilan complet (post-payment)
 │   └── api/                      # API routes
 │       ├── calculate-ipt/
@@ -41,7 +41,7 @@ TOTAL: ~60 fichiers, Production-ready
 ### **FLOW COMPLET:**
 
 ```
-1. USER visite /genesis-diagnostic
+1. USER visite /genesis-lab
    ↓
 2. Remplit IPT Calculator (48Q, 10min) - GRATUIT
    ↓
@@ -81,8 +81,8 @@ TOTAL: ~60 fichiers, Production-ready
 ### **2. INSTALLATION LOCALE**
 
 ```bash
-# Clone/Copie le dossier genesis-system dans Cursor
-cd genesis-system
+# Clone/Copie le dossier genesis-lab dans Cursor
+cd genesis-lab
 
 # Install dependencies
 npm install
@@ -120,7 +120,7 @@ cp .env.example .env.local
 3. **IMPORTANT: Crée 3 produits/prix:**
    - Products → Add Product
    - **Rapport IPT:** 47 EUR → Copie Price ID → `STRIPE_PRICE_TIER1_RAPPORT`
-   - **Diagnostic Complet:** 197 EUR → Copie Price ID → `STRIPE_PRICE_TIER2_DIAGNOSTIC`
+   - **Diagnostic Complet:** 197 EUR → Copie Price ID → `STRIPE_PRICE_TIER2_PROTOCOL`
    - **Coaching 3.0:** 1997 EUR → Copie Price ID → `STRIPE_PRICE_TIER3_COACHING`
 
 4. **Webhook (après déploiement Vercel):**
@@ -176,9 +176,9 @@ SUPABASE_SERVICE_ROLE_KEY=eyJhbGc...
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_xxxxx
 STRIPE_SECRET_KEY=sk_test_xxxxx
 STRIPE_WEBHOOK_SECRET=whsec_xxxxx
-STRIPE_PRICE_TIER1_RAPPORT=price_xxxxx
-STRIPE_PRICE_TIER2_DIAGNOSTIC=price_xxxxx
-STRIPE_PRICE_TIER3_COACHING=price_xxxxx
+STRIPE_PRICE_TIER1_RAPPORT=price_1Se9COJnGdVKN3qG6JrAHnMKEUR
+STRIPE_PRICE_TIER2_PROTOCOL=price_1Se9DDJnGdVKN3qG0fhXbcfc
+STRIPE_PRICE_TIER3_COACHING=price_1Se9EPJnGdVKN3qGnJ3aoKo9UR
 
 # Resend
 RESEND_API_KEY=re_xxxxx
@@ -200,7 +200,7 @@ TOKEN_SECRET=ton_autre_secret
 npm run dev
 ```
 
-Ouvre [http://localhost:3000/genesis-diagnostic](http://localhost:3000/genesis-diagnostic)
+Ouvre [http://localhost:3000/genesis-lab](http://localhost:3000/genesis-lab)
 
 **Test Flow:**
 1. Remplis Calculator (fake data OK)
@@ -227,7 +227,7 @@ vercel
 
 # Suit les prompts:
 # - Link to existing project? No
-# - Project name: genesis-system
+# - Project name: genesis-lab
 # - Directory: ./
 ```
 
@@ -239,7 +239,7 @@ Copie **TOUTES** les variables de `.env.local` (sauf `NODE_ENV`)
 
 **IMPORTANT:** Update `NEXT_PUBLIC_APP_URL` avec ton URL Vercel:
 ```
-NEXT_PUBLIC_APP_URL=https://genesis-system.vercel.app
+NEXT_PUBLIC_APP_URL=https://genesis-lab.vercel.app
 ```
 
 #### **C) Configure Domaine Custom**
@@ -264,7 +264,7 @@ URL: https://stryvlab.com/api/stripe/webhook
 ## 🧪 TESTS COMPLETS
 
 ### **Test 1: IPT Calculator**
-1. Va sur `/genesis-diagnostic`
+1. Va sur `/genesis-lab`
 2. Remplis formulaire Calculator
 3. Vérifie score IPT affiché
 4. Check Supabase: nouvelle ligne dans `ipt_calculator_results`

@@ -1,6 +1,6 @@
 # Rapport d'Erreurs - Genesis Diagnostic
 
-## 📁 app/genesis-diagnostic/page.tsx
+## 📁 app/genesis-lab/page.tsx
 
 ### ❌ Erreurs Critiques
 
@@ -98,7 +98,7 @@ Le fichier utilise `clinical-50` qui n'est peut-être pas défini dans la config
 
 ## 📋 Résumé des corrections nécessaires
 
-### app/genesis-diagnostic/page.tsx
+### app/genesis-lab/page.tsx
 1. ✅ Supprimer les lignes 5-6 (déclaration dupliquée)
 2. ✅ Corriger la section Calculator (lignes 607-646) - remplacer par la version propre
 3. ⚠️ Vérifier la cohérence des styles (fond blanc vs fond sombre)
@@ -121,7 +121,7 @@ Le fichier utilise `clinical-50` qui n'est peut-être pas défini dans la config
 
 ## ✅ Corrections Appliquées
 
-### app/genesis-diagnostic/page.tsx
+### app/genesis-lab/page.tsx
 - ✅ Suppression de la déclaration de fonction dupliquée (lignes 5-6)
 - ✅ Correction de la section Calculator avec syntaxe JSX valide
 - ✅ Import de IPTCalculator correctement intégré

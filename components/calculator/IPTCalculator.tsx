@@ -1,10 +1,18 @@
 "use client"
 
 import { useState } from 'react'
-import type { Questionnaire } from './types'
+import type { Questionnaire, Section } from './types'
+import calculatorDataRaw from '@/lib/questionnaires/ipt-calculator.json'
 
-// Import avec assertion de type
-const calculatorData = require('@/lib/questionnaires/ipt-calculator.json') as Questionnaire
+// Adapter le JSON pour correspondre au type Questionnaire
+const calculatorData: Questionnaire = {
+  id: 'ipt-calculator',
+  version: calculatorDataRaw.metadata?.version || '2.0.0',
+  title: calculatorDataRaw.metadata?.name || 'IPT Calculator',
+  description: calculatorDataRaw.metadata?.description || '',
+  estimated_duration: `${calculatorDataRaw.metadata?.estimated_duration_minutes || 12} minutes`,
+  sections: (calculatorDataRaw.sections || []) as Section[]
+}
 
 type Answer = string | number | string[]
 
@@ -172,11 +180,13 @@ export default function IPTCalculator() {
           <div key={question.id} className="bg-black/20 backdrop-blur-sm border border-white/5 rounded-lg p-6 hover:border-[#00ff41]/30 transition-all">
             <label className="block mb-4">
               <span className="text-base font-semibold text-white mb-2 block font-mono tracking-tight">
-                {question.label}
+                {question.text || question.label}
                 {question.required && <span className="text-[#00ff41] ml-1">*</span>}
               </span>
-              {question.helper && (
-                <span className="text-xs text-gray-500 font-mono tracking-wide">{question.helper}</span>
+              {(question.help || question.helper) && (
+                <span className="text-xs text-gray-500 font-mono tracking-wide">
+                  {question.help || question.helper}
+                </span>
               )}
             </label>
 
@@ -224,32 +234,40 @@ export default function IPTCalculator() {
                 className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:border-[#00ff41] transition-colors text-white font-mono text-sm"
               >
                 <option value="" className="bg-[#030504] text-gray-500">Sélectionne une option</option>
-                {question.options.map((option) => (
-                  <option key={option.value} value={option.value} className="bg-[#030504] text-white">
-                    {option.label}
-                  </option>
-                ))}
+                {question.options.map((option, idx) => {
+                  const optionValue = typeof option === 'string' ? option : option.value
+                  const optionLabel = typeof option === 'string' ? option : option.label
+                  return (
+                    <option key={idx} value={optionValue} className="bg-[#030504] text-white">
+                      {optionLabel}
+                    </option>
+                  )
+                })}
               </select>
             )}
 
             {question.type === 'radio' && question.options && (
               <div className="space-y-2">
-                {question.options.map((option) => (
-                  <label
-                    key={option.value}
-                    className="flex items-center gap-3 p-4 bg-black/10 border border-white/5 rounded-lg cursor-pointer hover:border-[#00ff41]/40 transition-all"
-                  >
-                    <input
-                      type="radio"
-                      name={question.id}
-                      value={option.value}
-                      checked={answers[question.id] === option.value}
-                      onChange={(e) => handleAnswer(question.id, e.target.value)}
-                      className="w-4 h-4 text-[#00ff41] focus:ring-[#00ff41] bg-black/20 border-white/20"
-                    />
-                    <span className="text-sm text-gray-300 font-mono">{option.label}</span>
-                  </label>
-                ))}
+                {question.options.map((option, idx) => {
+                  const optionValue = typeof option === 'string' ? option : option.value
+                  const optionLabel = typeof option === 'string' ? option : option.label
+                  return (
+                    <label
+                      key={idx}
+                      className="flex items-center gap-3 p-4 bg-black/10 border border-white/5 rounded-lg cursor-pointer hover:border-[#00ff41]/40 transition-all"
+                    >
+                      <input
+                        type="radio"
+                        name={question.id}
+                        value={optionValue}
+                        checked={answers[question.id] === optionValue}
+                        onChange={(e) => handleAnswer(question.id, e.target.value)}
+                        className="w-4 h-4 text-[#00ff41] focus:ring-[#00ff41] bg-black/20 border-white/20"
+                      />
+                      <span className="text-sm text-gray-300 font-mono">{optionLabel}</span>
+                    </label>
+                  )
+                })}
               </div>
             )}
 
@@ -261,6 +279,50 @@ export default function IPTCalculator() {
                 rows={4}
                 className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:border-[#00ff41] transition-colors resize-none text-white font-mono text-sm placeholder-gray-500"
               />
+            )}
+
+            {question.type === 'boolean' && (
+              <div className="space-y-2">
+                {['Oui', 'Non'].map((option) => (
+                  <label
+                    key={option}
+                    className="flex items-center gap-3 p-4 bg-black/10 border border-white/5 rounded-lg cursor-pointer hover:border-[#00ff41]/40 transition-all"
+                  >
+                    <input
+                      type="radio"
+                      name={question.id}
+                      value={option === 'Oui' ? 'true' : 'false'}
+                      checked={answers[question.id] === (option === 'Oui' ? 'true' : 'false')}
+                      onChange={(e) => handleAnswer(question.id, e.target.value)}
+                      className="w-4 h-4 text-[#00ff41] focus:ring-[#00ff41] bg-black/20 border-white/20"
+                    />
+                    <span className="text-sm text-gray-300 font-mono">{option}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+
+            {question.type === 'scale' && (
+              <div className="space-y-4">
+                <input
+                  type="range"
+                  min={question.min || 1}
+                  max={question.max || 5}
+                  value={(answers[question.id] as number) || question.min || 1}
+                  onChange={(e) => handleAnswer(question.id, parseInt(e.target.value))}
+                  className="w-full h-2 bg-black/20 rounded-lg appearance-none cursor-pointer accent-[#00ff41]"
+                  style={{
+                    background: `linear-gradient(to right, #00ff41 0%, #00ff41 ${((answers[question.id] as number) || question.min || 1) / (question.max || 5) * 100}%, rgba(255,255,255,0.1) ${((answers[question.id] as number) || question.min || 1) / (question.max || 5) * 100}%, rgba(255,255,255,0.1) 100%)`
+                  }}
+                />
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-500 font-mono">{question.min || 1}</span>
+                  <span className="text-lg font-bold text-[#00ff41] font-mono">
+                    {(answers[question.id] as number) || question.min || 1}
+                  </span>
+                  <span className="text-sm text-gray-500 font-mono">{question.max || 5}</span>
+                </div>
+              </div>
             )}
           </div>
         ))}

@@ -12,7 +12,7 @@ export default function AnalysePage() {
       
       {/* Header Minimaliste "Mode Focus" */}
       <header className="relative z-20 h-16 border-b border-white/5 bg-[#030308]/80 backdrop-blur-md flex items-center justify-between px-6">
-        <Link href="/genesis-diagnostic" className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors text-[10px] font-mono uppercase tracking-widest">
+        <Link href="/genesis-lab" className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors text-[10px] font-mono uppercase tracking-widest">
            <ChevronLeft className="w-4 h-4" />
            Retour au QG
         </Link>

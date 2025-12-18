@@ -17,29 +17,36 @@ export function FingerprintDock() {
     setIsClient(true);
   }, []);
 
-  // Compute scroll fraction at which the target paragraph enters view
+  // Compute scroll fraction just before entering the footer section
+  // The button should activate when all paths are blue, just before reaching the footer
   useEffect(() => {
     const computeTarget = () => {
-      const el = document.querySelector(
-        'p.font-sans.text-sm.text-gray-400.font-light.leading-relaxed.mt-2'
-      ) as HTMLElement | null;
-      if (!el) return;
+      const footer = document.querySelector('footer') as HTMLElement | null;
+      if (!footer) return;
 
-      const rect = el.getBoundingClientRect();
-      const absoluteY = rect.top + window.scrollY;
+      const rect = footer.getBoundingClientRect();
+      const footerTop = rect.top + window.scrollY;
       const viewportHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
       const maxScroll = Math.max(1, documentHeight - viewportHeight);
 
-      // Target when the paragraph is near the upper viewport
-      const targetScroll = Math.max(0, absoluteY - viewportHeight * 0.8);
+      // Target just before the footer enters the viewport
+      // This is when all paths should be blue and the button should activate
+      const targetScroll = Math.max(0, footerTop - viewportHeight * 0.3);
       const targetProgress = Math.min(1, targetScroll / maxScroll);
       targetProgressRef.current = targetProgress || 0.9;
     };
 
     computeTarget();
     window.addEventListener('resize', computeTarget);
-    return () => window.removeEventListener('resize', computeTarget);
+    // Also recompute when DOM might change
+    const observer = new MutationObserver(computeTarget);
+    observer.observe(document.body, { childList: true, subtree: true });
+    
+    return () => {
+      window.removeEventListener('resize', computeTarget);
+      observer.disconnect();
+    };
   }, []);
 
   const clampedProgress = useMemo(() => {
@@ -52,20 +59,13 @@ export function FingerprintDock() {
     const minStart = progress > 0 ? 0.01 : 0; // kick off at 1% on first scroll
     let mapped = minStart;
 
-    // Define an earlier completion point so the final halo/activation happens before absolute bottom
-    const completion = Math.min(1, target + 0.15);
-
+    // All paths should be blue (100%) just before entering the footer section
+    // So we reach 100% at the target (just before footer)
     if (progress <= target) {
       const normalized = Math.min(1, Math.max(0, progress / target));
-      mapped = minStart + normalized * (0.95 - minStart); // reach 95% at target
-    } else if (progress < completion) {
-      const remaining = Math.min(
-        1,
-        Math.max(0, (progress - target) / Math.max(1e-4, completion - target))
-      );
-      mapped = 0.95 + remaining * 0.05; // finish to 100% a bit before the bottom
+      mapped = minStart + normalized * (1 - minStart); // reach 100% at target
     } else {
-      mapped = 1;
+      mapped = 1; // already past target, all paths are blue
     }
 
     const next = Math.min(1, mapped);
@@ -75,7 +75,8 @@ export function FingerprintDock() {
   }, [progress, scanUnlocked]);
 
   useEffect(() => {
-    if (!scanUnlocked && clampedProgress >= 0.999) {
+    // Activate when all paths are blue (progress = 1), just before entering the footer section
+    if (!scanUnlocked && clampedProgress >= 0.99) {
       setScanUnlocked(true);
       lastProgressRef.current = 1;
     }
@@ -83,7 +84,7 @@ export function FingerprintDock() {
 
   const handleClick = () => {
     if (!scanUnlocked) return;
-    router.push('/genesis-diagnostic');
+    router.push('/genesis-lab');
   };
 
   if (!isClient) return null;

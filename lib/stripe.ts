@@ -7,6 +7,6 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 export const PRICE_IDS = {
   tier1: process.env.STRIPE_PRICE_TIER1_RAPPORT!,
-  tier2: process.env.STRIPE_PRICE_TIER2_DIAGNOSTIC!,
+  tier2: process.env.STRIPE_PRICE_TIER2_PROTOCOL!,
   tier3: process.env.STRIPE_PRICE_TIER3_COACHING!,
 };

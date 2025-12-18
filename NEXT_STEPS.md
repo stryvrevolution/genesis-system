@@ -50,7 +50,7 @@
 - ✅ Folders structure:
   ```
   app/
-    genesis-diagnostic/    # Landing + Calculator
+    genesis-lab/    # Landing + Calculator
     bilan-complet/         # Bilan form (post-payment)
     pricing/               # 3 tiers
     api/
@@ -68,8 +68,8 @@
 
 ### **PRIORITÉ 1 - FRONTEND (2-3h)**
 
-#### **A) Landing Page `/genesis-diagnostic`**
-Créer: `app/genesis-diagnostic/page.tsx`
+#### **A) Landing Page `/genesis-lab`**
+Créer: `app/genesis-lab/page.tsx`
 
 Sections nécessaires:
 ```tsx

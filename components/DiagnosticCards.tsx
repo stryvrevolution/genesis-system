@@ -3,6 +3,25 @@
 import { useState, useRef, useMemo } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
+// Price IDs - MUST be set in .env.local as NEXT_PUBLIC_ variables
+// These will be available at build time and runtime
+// IMPORTANT: Make sure these match your Stripe dashboard (test or live mode)
+const PRICE_IDS = {
+  tier1: process.env.NEXT_PUBLIC_STRIPE_PRICE_TIER1_RAPPORT || '',
+  tier2: process.env.NEXT_PUBLIC_STRIPE_PRICE_TIER2_PROTOCOL || '',
+  tier3: process.env.NEXT_PUBLIC_STRIPE_PRICE_TIER3_COACHING || '',
+};
+
+// Debug: Log Price IDs on component load
+if (typeof window !== 'undefined') {
+  console.log('[PRICE_IDS] Loaded:', PRICE_IDS);
+  console.log('[PRICE_IDS] Check .env.local if empty:', {
+    tier1: PRICE_IDS.tier1 || 'MISSING - Add NEXT_PUBLIC_STRIPE_PRICE_TIER1_RAPPORT',
+    tier2: PRICE_IDS.tier2 || 'MISSING - Add NEXT_PUBLIC_STRIPE_PRICE_TIER2_PROTOCOL',
+    tier3: PRICE_IDS.tier3 || 'MISSING - Add NEXT_PUBLIC_STRIPE_PRICE_TIER3_COACHING',
+  });
+}
+
 type DiagnosticCard = {
   id: string;
   level: string;
@@ -13,6 +32,8 @@ type DiagnosticCard = {
   price: string;
   priceNote: string;
   isElite?: boolean;
+  tier?: 'tier1' | 'tier2' | 'tier3';
+  stripePriceId?: string;
 };
 
 const diagnosticCards: DiagnosticCard[] = [
@@ -28,6 +49,8 @@ const diagnosticCards: DiagnosticCard[] = [
     ],
     price: '45€',
     priceNote: 'Le rapport complet (PDF).',
+    tier: 'tier1',
+    stripePriceId: PRICE_IDS.tier1,
   },
   {
     id: 'protocol',
@@ -41,6 +64,8 @@ const diagnosticCards: DiagnosticCard[] = [
     ],
     price: '260€',
     priceNote: '/ 6 semaines',
+    tier: 'tier2',
+    stripePriceId: PRICE_IDS.tier2,
   },
   {
     id: 'elite',
@@ -55,6 +80,8 @@ const diagnosticCards: DiagnosticCard[] = [
     price: '430€',
     priceNote: '/ 6 semaines',
     isElite: true,
+    tier: 'tier3',
+    stripePriceId: PRICE_IDS.tier3,
   },
 ];
 
@@ -63,7 +90,7 @@ type DiagnosticCardProps = {
   index: number;
 };
 
-function DiagnosticCard({ card, index }: DiagnosticCardProps) {
+function DiagnosticCard({ card, index, onCheckout }: DiagnosticCardProps) {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -142,6 +169,36 @@ function DiagnosticCard({ card, index }: DiagnosticCardProps) {
     mouseY.set(yPos);
   };
 
+  const handleCardClick = (e: React.MouseEvent) => {
+    // Empêcher la propagation si on clique sur un élément interactif
+    e.stopPropagation();
+    
+    console.log(`[CARD CLICK] Carte "${card.title}" cliquée`, {
+      hasOnCheckout: !!onCheckout,
+      tier: card.tier,
+      stripePriceId: card.stripePriceId,
+      cardId: card.id,
+      hasValidPriceId: !!card.stripePriceId && card.stripePriceId.length > 0,
+    });
+
+    if (!onCheckout) {
+      console.error('[CARD CLICK] onCheckout function not provided');
+      return;
+    }
+
+    if (!card.tier || !card.stripePriceId || card.stripePriceId.length === 0) {
+      console.error(`[CARD CLICK] Missing tier or stripePriceId for card "${card.title}":`, {
+        tier: card.tier,
+        stripePriceId: card.stripePriceId,
+      });
+      alert(`Erreur: Les informations de paiement ne sont pas configurées pour "${card.title}".\n\nVeuillez ajouter NEXT_PUBLIC_STRIPE_PRICE_TIER${card.tier?.charAt(4) || 'X'}_... dans votre .env.local`);
+      return;
+    }
+
+    console.log(`[CARD CLICK] Démarrage checkout pour "${card.title}" → Tier: ${card.tier}, Price ID: ${card.stripePriceId}`);
+    onCheckout(card);
+  };
+
   return (
     <motion.div
       ref={cardRef}
@@ -153,7 +210,7 @@ function DiagnosticCard({ card, index }: DiagnosticCardProps) {
         delay: index * 0.15,
         ease: [0.21, 0.47, 0.32, 0.98],
       }}
-      className="relative group h-full"
+      className="relative group h-full cursor-pointer"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
@@ -161,6 +218,7 @@ function DiagnosticCard({ card, index }: DiagnosticCardProps) {
         mouseX.set(0);
         mouseY.set(0);
       }}
+      onClick={handleCardClick}
     >
       {/* Liquid Glass Card Container */}
       <div className="relative h-full overflow-hidden" style={{ borderRadius: '1.5rem' }}>
@@ -248,13 +306,14 @@ function DiagnosticCard({ card, index }: DiagnosticCardProps) {
 
         {/* Liquid Glass Base */}
         <div
-          className="relative h-full p-12 border border-white/5 flex flex-col z-0"
+          className="relative h-full p-12 border border-white/5 flex flex-col z-0 cursor-pointer"
           style={{
             background: 'rgba(0, 0, 0, 0.4)',
             backdropFilter: 'blur(24px)',
             WebkitBackdropFilter: 'blur(24px)',
             borderRadius: '1.5rem',
           }}
+          onClick={handleCardClick}
         >
           {/* Mouse Spotlight */}
           <motion.div
@@ -366,6 +425,59 @@ function DiagnosticCard({ card, index }: DiagnosticCardProps) {
 }
 
 export function DiagnosticOffersSection() {
+  // Debug: Log Price IDs and cards configuration
+  if (typeof window !== 'undefined') {
+    console.log('[DIAGNOSTIC_OFFERS] PRICE_IDS:', PRICE_IDS);
+    console.log('[DIAGNOSTIC_OFFERS] Cards config:', diagnosticCards.map(c => ({ 
+      id: c.id, 
+      title: c.title,
+      tier: c.tier, 
+      stripePriceId: c.stripePriceId,
+      hasPriceId: !!c.stripePriceId && c.stripePriceId.length > 0,
+    })));
+  }
+
+  const handleCheckout = async (card: DiagnosticCard) => {
+    if (!card.tier || !card.stripePriceId) {
+      console.error('Missing tier or stripePriceId for card:', card.id);
+      return;
+    }
+
+    console.log(`[CHECKOUT] Démarrage checkout pour "${card.title}":`, {
+      tier: card.tier,
+      priceId: card.stripePriceId,
+      cardId: card.id,
+    });
+
+    try {
+      const response = await fetch('/api/stripe/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          tier: card.tier,
+          priceId: card.stripePriceId,
+        }),
+      });
+
+      const data = await response.json();
+      console.log('[CHECKOUT] Response:', data);
+      
+      if (data.success && data.data?.checkout_url) {
+        console.log('[CHECKOUT] Redirecting to:', data.data.checkout_url);
+        window.location.href = data.data.checkout_url;
+      } else {
+        console.error('[CHECKOUT] Error response:', data);
+        const errorMsg = data.error || 'Erreur lors de la création de la session de paiement';
+        alert(`${errorMsg}. Veuillez réessayer.${data.details ? `\n\nDétails: ${data.details}` : ''}`);
+      }
+    } catch (error) {
+      console.error('Error creating checkout:', error);
+      alert('Erreur de connexion. Veuillez réessayer.');
+    }
+  };
+
   return (
     <section id="audit" className="py-40 px-6 md:px-24 border-t border-white/5 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
@@ -380,7 +492,12 @@ export function DiagnosticOffersSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {diagnosticCards.map((card, index) => (
-            <DiagnosticCard key={card.id} card={card} index={index} />
+            <DiagnosticCard 
+              key={card.id} 
+              card={card} 
+              index={index} 
+              onCheckout={handleCheckout}
+            />
           ))}
         </div>
       </div>
